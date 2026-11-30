@@ -1,39 +1,39 @@
 # Quartz Particles -- SharkPool
 
-### Fast and Easy Particle Engine using JS and WebGL
+## Fast and Easy Particle Engine using JS and WebGL
 
----
-#### Description
+### Description
 
-**Quartz Particles** is a lightweight and well-performing Particle Engine built with JavaScript and WebGL (and TWGL).
+**Quartz Particles** is a lightweight and well-performing Particle Engine built with JavaScript and WebGL (_and TWGL_).
+
 It allows you to create and manage multiple Particle Engines and Emitters with a plentiful amount of customizable properties like speed, direction, color, size, gravity, and more.
 
-For my PC (@SharkPool-SP), this engine can render over **30,000** particles in a single engine with decent fps. Over **20,000** on the M1 Macbook Air as well!
+For my `Windows 10 PC`, this engine can render over **100,000** particles in a single engine with decent fps. Over **80,000** on an `M1 Macbook Air` as well!
 
 ---
 
-#### How to Import
+### How to Import
 
 You can add **Quartz Particles** to your project using an *ES module import*. For example:
 
 ```html
 <script type="module">
   import QuartzParticles from "./quartz-particles<.min.js OR .js>";
+
   // CDN Host: https://cdn.jsdelivr.net/gh/SharkPool-SP/Quartz-Particles/src/lib/quartz-particles<.min.js OR .js>
 
   /* Now you can create and initialize your Particle Engine! */
   const myEngine = new QuartzParticles();
 </script>
 ```
----
 
-#### How to Use
+## How to Use
 
 1.a Initialize the engine with a canvas size:
 
 ```js
-engine.initialize({ width: 640, height: 480 });
-document.body.appendChild(myEngine.engine.canvas);
+const canvas = engine.initialize({ width: 640, height: 480 });
+document.body.appendChild(canvas);
 ```
 
 1.b Alternatively, initialize the engine with an existing canvas:
