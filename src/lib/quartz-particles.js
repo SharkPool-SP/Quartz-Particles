@@ -27,7 +27,7 @@ const STRIDE = FLOATS_PER_VERTEX * 4;
 const FRAMES_PER_LIFE_UNIT = 30;
 const TEXTURE_MIN_SIZE = 256;
 const TEXTURE_MAX_SIZE_LIMIT = 2048;
-const TEXTURE_CONTENT_RATIO = 1//0.875; // leaves >= 1/16 transparent border per side
+const TEXTURE_CONTENT_RATIO = 1; // leaves >= 1/16 transparent border per side
 const batchData = new Float32Array(MAX_BATCH * VERTS_PER_PARTICLE * FLOATS_PER_VERTEX);
 
 /**
@@ -276,19 +276,6 @@ const spawnParticle = (opts, px, py) => {
     fOut: Math.max(0, rng(opts.fOut.val, opts.fOut.inf)),
     sCol: shiftRGB(opts.sCol),
     eCol: shiftRGB(opts.eCol),
-  };
-};
-
-const createBlendModes = (gl) => {
-  return {
-    "default": [gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.FUNC_ADD],
-    "additive": [gl.ONE, gl.ONE, gl.ZERO, gl.ONE, gl.FUNC_ADD],
-    "additive with alpha": [gl.ONE, gl.ONE, gl.ONE, gl.ONE, gl.FUNC_ADD],
-    "subtract": [gl.ONE, gl.ONE, gl.ZERO, gl.ONE, gl.FUNC_REVERSE_SUBTRACT],
-    "subtract with alpha": [gl.ONE, gl.ONE, gl.ONE, gl.ONE, gl.FUNC_REVERSE_SUBTRACT],
-    "multiply": [gl.DST_COLOR, gl.ONE_MINUS_SRC_ALPHA, gl.DST_COLOR, gl.ONE_MINUS_SRC_ALPHA, gl.FUNC_ADD],
-    "invert": [gl.ONE_MINUS_DST_COLOR,  gl.ONE_MINUS_SRC_COLOR, gl.ZERO, gl.ONE,  gl.FUNC_ADD],
-    "mask": [gl.ZERO, gl.SRC_ALPHA, gl.ZERO, gl.SRC_ALPHA, gl.FUNC_ADD],
   };
 };
 
