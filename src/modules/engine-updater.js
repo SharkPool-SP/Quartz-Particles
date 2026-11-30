@@ -19,7 +19,7 @@ let drawn = 0;
 
 const startDraw = () => {
   if (glReady) return;
-  glReady = true
+  glReady = true;
 
   // Clear canvas
   twgl.bindFramebufferInfo(gl, null);
